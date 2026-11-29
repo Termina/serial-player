@@ -36,18 +36,18 @@
                 button $ {} (:inner-text |Prev) (:style ui/button)
                   :on-click $ fn (e d!)
                     d! $ schema/Action :dec-index
-                =< 8 nil
+                respo.comp.space/space-x 8
                 button $ {} (:inner-text |Next) (:style ui/button)
                   :on-click $ fn (e d!)
                     d! $ schema/Action :inc-index
-                =< 8 nil
+                respo.comp.space/space-x 8
                 <> $ str "|Video " (inc idx) "| / " $ count data/videos
               div
                 {} $ :style ui/row-middle
                 comp-speed 1 $ = speed 1
                 comp-speed 1.4 $ = speed 1.4
                 comp-speed 2 $ = speed 2
-                =< 16 nil
+                respo.comp.space/space-x 16
                 button $ {} (:inner-text |List) (:style ui/button)
                   :on-click $ fn (e d!)
                     d! $ schema/Action :toggle-list
@@ -162,7 +162,7 @@
           :schema $ quote respo.dom/DomElement
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (nil? build-errors)
+            if (js-nullish? build-errors)
               do (remove-watch! *idx :changes) (remove-watch! *speed :changes) (remove-watch! *controls :changes) (remove-watch! *show-list :changes) (render-app!)
                 add-watch! *idx :changes $ fn (s p) (render-app!)
                 add-watch! *speed :changes $ fn (s p) (render-app!)

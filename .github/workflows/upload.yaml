@@ -17,7 +17,7 @@ jobs:
           node-version: 22
       - uses: calcit-lang/setup-calcit@v1.5.1
         with:
-          version: "0.46.0"
+          version: "0.52.0"
           tools: calcit,caps
       - name: Install dependencies
         run: |
@@ -49,7 +49,7 @@ jobs:
       - name: Build
         run: yarn build
       - name: Upload and verify frontend assets
-        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
         uses: worktools/cos-upload-action@v1.3.0
         with:
           source-dir: dist
