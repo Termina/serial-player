@@ -15,10 +15,11 @@ jobs:
       - uses: actions/setup-node@v6.5.0
         with:
           node-version: 22
-      - uses: calcit-lang/setup-calcit@v1.5.1
+      - uses: calcit-lang/setup-calcit@v1.5.2
         with:
-          version: "0.53.0"
+          deps-file: deps.cirru
           tools: calcit,caps
+          caps-version: "0.1.2"
       - name: Install dependencies
         run: |
           set -euo pipefail
