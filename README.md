@@ -6,7 +6,7 @@ Serial Player
 
 ### 开发与构建
 
-使用 Calcit 和 `@calcit/procs` 0.58.2，重新安装依赖后构建。
+使用 Calcit 和 `@calcit/procs` 0.60.1，重新安装依赖后构建。
 
 ### Workflow
 
