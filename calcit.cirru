@@ -35,10 +35,18 @@
                   {} $ :padding "|0 16px"
                 button $ {} (:inner-text |Prev) (:style ui/button)
                   :on-click $ fn (e d!)
+                    hint-fn $ Fn respo.schema/RespoEvent
+                      Fn schema/Action (-> Unit) (:features :state)
+                      -> Unit
+                      :features :state
                     d! $ schema/Action :dec-index
                 respo.comp.space/space-x 8
                 button $ {} (:inner-text |Next) (:style ui/button)
                   :on-click $ fn (e d!)
+                    hint-fn $ Fn respo.schema/RespoEvent
+                      Fn schema/Action (-> Unit) (:features :state)
+                      -> Unit
+                      :features :state
                     d! $ schema/Action :inc-index
                 respo.comp.space/space-x 8
                 <> $ str "|Video " (inc idx) "| / " $ count data/videos
@@ -50,6 +58,10 @@
                 respo.comp.space/space-x 16
                 button $ {} (:inner-text |List) (:style ui/button)
                   :on-click $ fn (e d!)
+                    hint-fn $ Fn respo.schema/RespoEvent
+                      Fn schema/Action (-> Unit) (:features :state)
+                      -> Unit
+                      :features :state
                     d! $ schema/Action :toggle-list
           :examples $ []
           :schema $ quote $ Fn Number Number (-> respo.schema/Component)
@@ -72,6 +84,10 @@
                           {} $ :background-color "|rgba(255,255,255,0.2)"
                           {}
                       :on-click $ fn (e d!)
+                        hint-fn $ Fn respo.schema/RespoEvent
+                          Fn schema/Action (-> Unit) (:features :state)
+                          -> Unit
+                          :features :state
                         d! $ schema/Action :set-index i
           :examples $ []
           :schema $ quote $ Fn Number (-> respo.schema/Component)
@@ -86,6 +102,10 @@
                 :margin "|0 12px"
                 :cursor :pointer
               :on-click $ fn (e d!)
+                hint-fn $ Fn respo.schema/RespoEvent
+                  Fn schema/Action (-> Unit) (:features :state)
+                  -> Unit
+                  :features :state
                 d! $ schema/Action :set-speed speed
           :examples $ []
           :schema $ quote $ Fn Number Bool (-> respo.schema/Component)
