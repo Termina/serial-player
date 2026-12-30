@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-node@v6.5.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
-      - uses: calcit-lang/setup-calcit@v1.5.2
+      - uses: calcit-lang/setup-calcit@v1.7.0
         with:
           deps-file: deps.cirru
           tools: calcit,caps
